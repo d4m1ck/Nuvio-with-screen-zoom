@@ -1,0 +1,30 @@
+{
+  "name": "Nuvio Zoom",
+  "identifier": "io.github.d4m1ck.nuviozoom",
+  "apps": [
+    {
+      "name": "Nuvio Zoom",
+      "developerName": "d4m1ck",
+      "localizedDescription": "Nuvio Enhanced with zoom and position controls.",
+      "iconURL": "https://github.com/d4m1ck.png",
+      "versions": [
+        {
+          "version": "1.1.0-beta.7",
+          "buildVersion": "165",
+          "date": "2026-12-11T02:27:48Z",
+          "downloadURL": "https://github.com/d4m1ck/Nuvio-with-screen-zoom/releases/download/1.1.0-beta.7/nuvio-1.1.0-beta.7-zoom.ipa",
+          "size": 97855833,
+          "minOSVersion": "16.1"
+        }
+      ],
+      "bundleIdentifier": "com.nuvio.media",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Use biometric authentication to unlock your primary Nuvio profile.",
+          "NSLocalNetworkUsageDescription": "Nuvio connects to media servers on your local network."
+        }
+      }
+    }
+  ]
+}
