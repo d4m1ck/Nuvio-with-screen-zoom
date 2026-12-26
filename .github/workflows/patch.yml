@@ -1,0 +1,36 @@
+name: Patch new Nuvio betas
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: patch
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: luqmanfadlli/NuvioMobile-Enhanced
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch new releases
+        run: |
+          set -uo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          failed=0
+          # the 5 newest upstream releases, oldest first
+          gh release list -R "$UPSTREAM" --limit 5 --json tagName,publishedAt -q 'reverse | .[] | "\(.tagName) \(.publishedAt)"' > list.txt || exit 1
+          while read -r TAG DATE; do
+            if grep -q "/download/$TAG/" apps.json 2>/dev/null; then continue; fi
+            FILE="nuvio-$TAG-zoom.ipa"
+            rm -f in.ipa
+            gh release download "$TAG" -R "$UPSTREAM" -p '*enhanced-release.ipa' -O in.ipa || { failed=1; continue; }
+            URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
+            python3 patch.py in.ipa "$FILE" "$URL" "$DATE" || { failed=1; continue; }
+            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Nuvio $TAG with zoom" --notes "Patched from $UPSTREAM $TAG" || { failed=1; git checkout apps.json 2>/dev/null || rm -f apps.json; continue; }
+            gh release upload "$TAG" "$FILE" --clobber || { failed=1; git checkout apps.json 2>/dev/null || rm -f apps.json; continue; }
+            git add apps.json && git commit -m "Add $TAG" && git push || failed=1
+          done < list.txt
+          exit $failed
