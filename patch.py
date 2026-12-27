@@ -53,6 +53,8 @@ if len(sys.argv) > 3:
     new = {'version': p['CFBundleShortVersionString'], 'buildVersion': p['CFBundleVersion'],
            'date': date, 'downloadURL': url, 'size': os.path.getsize(out),
            'minOSVersion': p.get('MinimumOSVersion', '16.0')}
+    if os.path.exists('notes.md'):
+        new['localizedDescription'] = open('notes.md', encoding='utf-8').read().strip()
     old = [v for v in entry['versions'] if v['downloadURL'] != url]
     entry['versions'] = sorted(old + [new], key=lambda v: v['date'], reverse=True)
     json.dump(source, open('apps.json', 'w'), indent=2)
