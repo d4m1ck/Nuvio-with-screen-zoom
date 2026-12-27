@@ -27,9 +27,11 @@ jobs:
             FILE="nuvio-$TAG-zoom.ipa"
             rm -f in.ipa
             gh release download "$TAG" -R "$UPSTREAM" -p '*enhanced-release.ipa' -O in.ipa || { failed=1; continue; }
+            gh release view "$TAG" -R "$UPSTREAM" --json body -q .body > notes.md || { failed=1; continue; }
             URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE"
             python3 patch.py in.ipa "$FILE" "$URL" "$DATE" || { failed=1; continue; }
-            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Nuvio $TAG with zoom" --notes "Patched from $UPSTREAM $TAG" || { failed=1; git checkout apps.json 2>/dev/null || rm -f apps.json; continue; }
+            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Nuvio $TAG with zoom" --notes-file notes.md || { failed=1; git checkout apps.json 2>/dev/null || rm -f apps.json; continue; }
+            gh release edit "$TAG" --notes-file notes.md || failed=1
             gh release upload "$TAG" "$FILE" --clobber || { failed=1; git checkout apps.json 2>/dev/null || rm -f apps.json; continue; }
             git add apps.json && git commit -m "Add $TAG" && git push || failed=1
           done < list.txt
