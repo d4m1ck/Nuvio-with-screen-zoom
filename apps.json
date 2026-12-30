@@ -9,6 +9,15 @@
       "iconURL": "https://github.com/d4m1ck.png",
       "versions": [
         {
+          "version": "1.1.0",
+          "buildVersion": "172",
+          "date": "2026-12-30T13:34:24Z",
+          "downloadURL": "https://github.com/d4m1ck/Nuvio-with-screen-zoom/releases/download/1.1.0/nuvio-1.1.0-zoom.ipa",
+          "size": 101594731,
+          "minOSVersion": "16.1",
+          "localizedDescription": "# Nuvio Enhanced 1.1.0\n\nThe second stable release. It brings together everything from 13 betas since 1.0.0, plus the latest changes from upstream Nuvio Mobile. Thank you to everyone who tested, reported bugs and contributed.\n\n## What's new\n\n- **SportsHub:** live scores, stats, standings and replays from over 100 competitions, with sources from your sports addons and playlists in one place.\n- **Smart Streams:** sort and filter results from all addons in one list, and play the best match for your device with one tap.\n- **Smart Downloads:** download whole seasons, fetch the next episode automatically and clean up watched ones.\n- **Cloud library:** your debrid and WebDAV files as posters, with sorting, filters and title matching.\n- **Live TV:** channels grouped by category, a new design, and support for ClearKey and Widevine channels (Widevine on Android only).\n- **Player:** sleep timer, customizable buttons, stronger night mode options, faster seek previews on iOS, and Anime4K on iOS.\n- **Personalization:** your own app font, pinned home rows and a launch animation that matches your app icon.\n- **In-app updates on iOS:** download new versions inside the app and hand them to your sideloading app.\n\n## Improvements\n\n- Faster startup and lower memory use, especially on iPhone.\n- More reliable playback, downloads, subtitles and watch progress.\n- Many fixes across the app.\n\n## From upstream\n\n- Plex and Silo media servers\n- Built-in Usenet sources\n- Release calendar\n- Library statuses\n- Simkl rewatch tracking and a rebuilt Trakt sync\n- Offline torrent downloads\n- Better automatic subtitle sync\n- New and updated translations\n\n## Good to know\n\n- **Discord Rich Presence has been removed**, because it relied on your full Discord account token. The saved login is deleted from your device when you first open this version.\n- **A SportsHub tab may appear** even without a playlist. You can hide it in **Settings \u2192 Integrations \u2192 Live TV**.\n- On Android, choose **Stable** or **Beta** in **Settings \u2192 About \u2192 Update channel**. If you are on a beta build, you stay on **Beta** until you switch.\n\n## Thanks\n\nTo @lalith14, @Azarm0, @robertontheair, @Scyte687, @peacefulnessisme, @SanpuiRonak, @Sam3110xavier and @raymondlo88 for their contributions to this fork, and to @tapframe and all upstream contributors. SportsHub is based on ideas and code from [Nuvio + IPTV Mobile](https://github.com/homelessbrian/NuvioPlusIPTV-Mobile) by homelessbrian (GPL-3.0).\n\n**Full changelog:** https://github.com/luqmanfadlli/NuvioMobile-Enhanced/compare/1.0.0...1.1.0"
+        },
+        {
           "version": "1.1.0-beta.13",
           "buildVersion": "171",
           "date": "2026-12-29T17:51:58Z",
